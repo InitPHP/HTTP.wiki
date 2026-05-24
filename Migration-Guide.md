@@ -174,6 +174,23 @@ Renamed to `updateHostFromUri`. The trait is internal to this package; only matt
 
 `Response::__construct()` now accepts `'2'`, `'3'`, `'3.0'` in addition to `'1.0'`, `'1.1'`, `'2.0'`. If you constructed with `'2'` previously and got an `InvalidArgumentException`, that's now valid.
 
+### 20. Native return types added for PSR-7 v2 covariance
+
+Six methods gained explicit language-level return types to satisfy the tightened `psr/http-message: ^2.0` contract (v1 left them untyped at the interface level; v2 declares them):
+
+| Method                                       | Added return type |
+|----------------------------------------------|-------------------|
+| `Stream::close()`                            | `: void`          |
+| `Stream::seek($offset, $whence = SEEK_SET)` | `: void`          |
+| `Stream::rewind()`                           | `: void`          |
+| `MessageTrait::getHeader($name)`             | `: array`         |
+| `UploadedFile::getStream()`                  | `: StreamInterface` |
+| `UploadedFile::moveTo($targetPath)`          | `: void`          |
+
+Existing PHPDoc `@return` lines already documented these types — only the runtime signature changed. **No call-site code needs to change.**
+
+**However, if you extended any of these classes and overrode one of those methods**, your override's signature must now match the new return type (or stay untyped — PHP allows that). If your override declared a *different* return type (e.g. `: bool`), it will now fail with a fatal at class load time. Update overrides accordingly.
+
 ---
 
 ## Things that are NOT breaking

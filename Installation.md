@@ -49,11 +49,11 @@ For local testing and static analysis the project's own `composer.json` uses:
 ```bash
 composer require --dev "phpunit/phpunit:^9.6 || ^10.5"
 composer require --dev "phpstan/phpstan:^1.10"
-composer require --dev "http-interop/http-factory-tests:^2.2"
+composer require --dev "http-interop/http-factory-tests:^1.1 || ^2.0"
 composer require --dev "php-http/psr7-integration-tests:^1.3"
 ```
 
-The last two are the upstream PSR-FIG compliance suites that this package is verified against.
+The last two are the upstream PSR-FIG compliance suites that this package is verified against. The split `^1.1 || ^2.0` constraint on `http-interop/http-factory-tests` lets Composer pick the v1 line for PHP 7.4 / 8.0 (where v2 requires PHP 8.1+) and the v2 line for PHP 8.1+ automatically.
 
 ## CI matrix
 
