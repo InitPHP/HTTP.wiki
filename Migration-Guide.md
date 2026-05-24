@@ -176,18 +176,23 @@ Renamed to `updateHostFromUri`. The trait is internal to this package; only matt
 
 ### 20. Native return types added for PSR-7 v2 covariance
 
-Six methods gained explicit language-level return types to satisfy the tightened `psr/http-message: ^2.0` contract (v1 left them untyped at the interface level; v2 declares them):
+Seven methods gained explicit language-level return types to satisfy the tightened `psr/http-message: ^2.0` contract (v1 left them untyped at the interface level; v2 declares them):
 
-| Method                                       | Added return type |
-|----------------------------------------------|-------------------|
-| `Stream::close()`                            | `: void`          |
-| `Stream::seek($offset, $whence = SEEK_SET)` | `: void`          |
-| `Stream::rewind()`                           | `: void`          |
-| `MessageTrait::getHeader($name)`             | `: array`         |
+| Method                                       | Added return type   |
+|----------------------------------------------|---------------------|
+| `Stream::close()`                            | `: void`            |
+| `Stream::seek($offset, $whence = SEEK_SET)` | `: void`            |
+| `Stream::rewind()`                           | `: void`            |
+| `MessageTrait::getHeader($name)`             | `: array`           |
 | `UploadedFile::getStream()`                  | `: StreamInterface` |
-| `UploadedFile::moveTo($targetPath)`          | `: void`          |
+| `UploadedFile::moveTo($targetPath)`          | `: void`            |
+| `Uri::__toString()`                          | `: string`          |
 
 Existing PHPDoc `@return` lines already documented these types — only the runtime signature changed. **No call-site code needs to change.**
+
+> **Why it matters mostly under PHP 7.4 + PSR-7 v2.** PHP 7.4 enforces return-type covariance strictly: an untyped implementation cannot satisfy a typed interface return (e.g. `: string`), and the result is a fatal at class-load time:
+> *"Declaration of InitPHP\HTTP\Message\Uri::__toString() must be compatible with Psr\Http\Message\UriInterface::__toString(): string"*.
+> PHP 8.0+ is more lenient and accepted the older signatures silently. The fix is uniform across all supported PHP versions.
 
 **However, if you extended any of these classes and overrode one of those methods**, your override's signature must now match the new return type (or stay untyped — PHP allows that). If your override declared a *different* return type (e.g. `: bool`), it will now fail with a fatal at class load time. Update overrides accordingly.
 
