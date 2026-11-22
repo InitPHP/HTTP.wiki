@@ -77,7 +77,7 @@ When following is on, the returned `Response` is the **final** leg only — inte
 $client->setUserAgent('my-service/1.0 (+https://example.com/contact)');
 ```
 
-Setting `null` or the empty string is a **no-op** — the User-Agent is never cleared by these methods. If you really need an empty `User-Agent`, do it at the request level (`$request->withHeader('User-Agent', '')`) which is what gets emitted to the wire.
+Setting `null` or the empty string is a **no-op** — the User-Agent is never cleared by these methods; the configured (or default) value is what is sent when the request itself carries no `User-Agent` header. If you really need an empty `User-Agent`, do it at the request level (`$request->withHeader('User-Agent', '')`) which is what gets emitted to the wire.
 
 ## Custom cURL options — the escape hatch
 
@@ -102,9 +102,28 @@ Useful patterns:
 [CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_3]
 ```
 
-## A note on retries
+## Retries
 
-This client does **not** implement automatic retries. PSR-18 leaves retry policy entirely to the caller — different callers want different policies (linear backoff, exponential backoff, idempotency keys, circuit breakers, ...). Wrap the client in your own retry loop when you need it:
+The client is **single-attempt by default**: PSR-18 leaves retry policy to the caller, so without a policy a failed request is not repeated. To opt in to automatic retries of *transient* failures, attach an `InitPHP\HTTP\Client\Retry\RetryPolicy` with `withRetryPolicy()` (or `setRetryPolicy()`; `getRetryPolicy()` returns the current one):
+
+```php
+use InitPHP\HTTP\Client\Client;
+use InitPHP\HTTP\Client\Retry\RetryPolicy;
+
+$client = (new Client())->withRetryPolicy(new RetryPolicy(
+    maxAttempts: 4,    // 1 initial try + up to 3 retries
+    baseDelay:   0.1,  // first backoff interval, seconds
+    multiplier:  2.0,  // 0.1s, 0.2s, 0.4s, ...
+    maxDelay:    30.0, // cap on any single interval
+    jitter:      0.5,  // up to 50% random reduction
+));
+```
+
+- Retried by default: transport exceptions (`retryOnException`) and the status codes `408`, `425`, `429`, `500`, `502`, `503` and `504` (`retryableStatusCodes`).
+- A parseable `Retry-After` header on a retryable response overrides the computed backoff unless `respectRetryAfter` is `false`.
+- A non-retryable `4xx`/`5xx` response is still **returned, never thrown**. A retryable response that exhausts `maxAttempts` is returned as-is; a transport exception that exhausts it is re-thrown.
+
+Need a different policy (idempotency keys, circuit breakers, ...)? Wrap the client in your own loop instead:
 
 ```php
 function retry(\Psr\Http\Client\ClientInterface $client, RequestInterface $request, int $tries = 3, int $delayMs = 500): ResponseInterface

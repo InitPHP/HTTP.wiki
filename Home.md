@@ -1,6 +1,6 @@
-# InitPHP HTTP — Wiki
+# InitPHP HTTP — Documentation
 
-Welcome to the official documentation for **`initphp/http`** — a standards-compliant **PSR-7** (HTTP messages), **PSR-17** (HTTP factories) and **PSR-18** (HTTP client) implementation for PHP 7.4+, plus a SAPI response **emitter** and a small static-facade layer.
+Welcome to the official documentation for **`initphp/http`** — a standards-compliant **PSR-7** (HTTP messages), **PSR-17** (HTTP factories) and **PSR-18** (HTTP client) implementation for PHP 8.2+, plus a SAPI response **emitter** and a small static-facade layer.
 
 ```bash
 composer require initphp/http
@@ -71,7 +71,7 @@ The package ships four building blocks every PHP service ends up wiring by hand:
 ## Package metadata
 
 - **License**: MIT
-- **Minimum PHP**: 7.4 (tested on 7.4, 8.0, 8.1, 8.2, 8.3, 8.4)
+- **Minimum PHP**: 8.2 (tested on 8.2, 8.3, 8.4, 8.5)
 - **Runtime dependencies**: `psr/http-message ^1.0 || ^2.0`, `psr/http-factory ^1.0`, `psr/http-client ^1.0`, `ext-json`
 - **Optional**: `ext-curl` (only required by `Client\Client`)
 - **Packagist**: [`initphp/http`](https://packagist.org/packages/initphp/http)
@@ -80,4 +80,4 @@ The package ships four building blocks every PHP service ends up wiring by hand:
 - **Discussions**: [github.com/orgs/InitPHP/discussions](https://github.com/orgs/InitPHP/discussions)
 - **Security**: [`SECURITY.md`](https://github.com/InitPHP/.github/blob/main/SECURITY.md)
 
-If something on this wiki is unclear, ambiguous, or wrong, please [open an issue](https://github.com/InitPHP/HTTP/issues/new) — documentation fixes are reviewed eagerly.
+If something in this documentation is unclear, ambiguous, or wrong, please [open an issue](https://github.com/InitPHP/HTTP/issues/new) — documentation fixes are reviewed eagerly.

@@ -183,6 +183,8 @@ Implements: `Psr\Http\Client\ClientInterface`.
 | `setFollowRedirects(bool, int $max = 10) / withFollowRedirects(bool, int $max = 10)` | `self`                            |
 | `setCurlOptions(array) / withCurlOptions(array)`                                   | `self`                               |
 | `getCurlOptions()`                                                                 | `array`                              |
+| `setRetryPolicy(?RetryPolicy) / withRetryPolicy(?RetryPolicy)`                     | `self`                               |
+| `getRetryPolicy()`                                                                 | `?RetryPolicy`                       |
 
 ## `Emitter\Emitter` — [page](Emitter)
 

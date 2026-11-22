@@ -103,6 +103,6 @@ Because PSR-7 prose mandates immutability. Putting mutators in the interface con
 
 > v2 → v3 note: earlier versions of this package shipped its own interfaces under `InitPHP\HTTP\Message\Interfaces\*` that *did* include the mutators. They're gone in v3 for this reason. See the [Migration Guide](Migration-Guide).
 
-## Does the wiki cover everything?
+## Does the documentation cover everything?
 
 Almost. For the *why* behind a design choice, see the inline PHPDoc in the source; for spec-level rules, see the PSR documents themselves at [php-fig.org](https://www.php-fig.org/psr/). If something is unclear here, please [open a documentation issue](https://github.com/InitPHP/HTTP/issues/new) — these fixes are reviewed eagerly.
