@@ -113,6 +113,7 @@ POST/PUT/PATCH/DELETE requests always set `CURLOPT_POSTFIELDS`, even when the bo
 ## See also
 
 - [Configuration](Client-Configuration) — timeouts, user agent, raw `CURLOPT_*` overrides.
+- [Client Retry](Client-Retry) — opt-in retries with exponential backoff and `Retry-After`.
 - [Client Exceptions](Client-Exceptions) — the PSR-18 error contract.
 - [Helpers](Helpers) — the `send_request()` global helper that auto-encodes arrays/objects.
 - [Recipe — Proxying Requests](Recipe-Proxying-Requests) — incoming `ServerRequest` → outgoing `Request`.

@@ -19,6 +19,7 @@
 **PSR-18 Client**
 - [Client](PSR-18-Client)
 - [Configuration](Client-Configuration)
+- [Retry & Backoff](Client-Retry)
 - [Exceptions](Client-Exceptions)
 
 **Emitter (SAPI)**
